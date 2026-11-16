@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+
+
+<button>Click Here! </button>
+
+
+    <script>
+        let button = document.querySelector("button");
+        // if this line is excuted here, the button text will change
+       // button.innerHTML= "you clicked the button!!!";
+        button.addEventListener("click", function() {
+            // here it will change after the click(after the function excution)
+           // button.innerHTML= "you clicked the button!!!"
+           // button.style.backgroundColor = "red";
+            alert("Button Clicked!");
+            button.remove();
+        });
+    </script>
+
+
+
+
+
+</body>
+</html>

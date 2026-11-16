@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p>Please add an item to the list</p>
+    <input id="New_text" >  </input>
+    <button id="add_text">Add</button>
+    <ul id="list_of_text"></ul>
+    <button id="clear"></button>
+
+
+    <script>
+        let textInput = document.querySelector('#new_text')
+        let addButton = document.querySelector('#add_text')
+        let textList = document.querySelector('#list_of_text')
+        let clearButton = document.querySelector('#clear')
+
+        let elementsInList = 0
+        let maxElements = 10
+
+        // when the user preses the Enter key in keyboeard is should work as an add button
+        document.addEventListener('keyup', function(){
+            // 13 is the keycode for pressing Enter in Keyboard
+            if (event.keyCode = 13 ){
+                addButton.click()
+            }
+        })
+
+        addButton.addEventListener('click' ,function(){
+
+            //read the text in the input 
+            let newText = textInput.value // you can console.log(newText) it to see if it works
+
+            if (newText.length = 0 ){
+                alret('Enter Some text')
+                return
+            }
+            if (elementsInList>= maxElements){
+                alret('No more elements can be added')
+                return
+            }
+            
+            // create a new li element
+            let newListItem = document.createElement('li')
+
+            // the li element text should be the text from the input
+            newListItem.innerHTML = newText
+            // add the new li elment as the child of the ul element
+            textList.appendChild(newListItem)
+            //clear the text in the input
+            textInput.value=''
+
+            elementsInList ++
+
+        })
+
+        clearButton.addEventListener('click', function(){
+            textList.innerHTML=''
+            elementsInList = 0
+        })
+
+    </script>
+</body>
+</html>

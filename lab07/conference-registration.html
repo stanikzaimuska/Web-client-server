@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration-from</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="con-reg-styless.css">
+</head>
+<body class="m-3">
+
+<form>
+    <h1 class="header text-center">Conference Registration</h1>
+
+    <!-- name input -->
+    <label class="form-label" for="registrant's name" >Name</label>
+    <input class="form-control" id="name" name="registrant's name" maxlength="70" required type="text">
+    <br>
+    <!-- password input -->
+    <label class="form-label"  for="password">Password</label>
+    <input class="form-control" id="password" required type="text">
+    <!-- email input -->
+    <br>
+    <label class="form-label"  for="email">Email</label>
+    <input class="form-control" id="email" required type="text">
+    <br>
+    <!-- tshirt input -->
+    <label class="form-label"  for="tshirt-size"> T-shirt Size</label>
+    <select class="form-select" required name="tshirt-size" id="tshirt-size">
+        <option value="">Select a Size</option>
+        <option value="Small">Small</option>
+        <option value="Medium">Medium</option>
+        <option value="Large">Large</option>
+    </select>
+
+    <!-- DOB input -->
+    <br>
+    <label class="form-label"  for="DOB">Enter your date of birth</label>
+    <input class="form-control" id="DOB" required type="date">
+    <br>
+    <!-- Radio Button input -->
+    <label class="form-label"  for="email-updates">Select if you want to recieve email updates?</label>
+    <input class="form-check-input" required type="radio" name="email-updates" id="email-update-yes">
+    <label class="form-check-label">Yes</label>
+    <input class="form-check-input" required type="radio" name="email-updates" id="email-update-no">
+    <label class="form-check-label" for="">No</label>
+
+    <br>
+    
+    <!-- session input -->
+    <div class="mb-3">
+  <p>Choose sessions:</p>
+
+  <div class="form-check">
+    <input class="form-check-input" id="checkbox-morning"
+           type="checkbox" name="sessions" value="morning">
+    <label class="form-check-label" for="checkbox-morning">
+      Morning conference session
+    </label>
+  </div>
+
+  <div class="form-check">
+    <input class="form-check-input" id="checkbox-afternoon"
+           type="checkbox" name="sessions" value="afternoon">
+    <label class="form-check-label" for="checkbox-afternoon">
+      Afternoon conference session
+    </label>
+  </div>
+</div>
+
+    <br>
+
+<!--  comment input -->
+    <div class="mb-3">
+  <label class="form-label" for="special-requests">
+    If you have any special requests, please let us know:
+  </label>
+
+  <textarea class="form-control" rows="7" cols="70"
+            name="special-requests" id="special-requests"></textarea>
+ <!--  submit button input -->
+</div>
+    <button type="button" id="submit">Submit</button>
+</form>
+
+<script>
+    
+    let nameInput = document.querySelector('#name')
+    let passwordInput = document.querySelector('#password')
+    let emailInput = document.querySelector('#email')
+    let TshirtInput = document.querySelector('#tshirt-size')
+    let DOBInput = document.querySelector('#DOB')
+    let emailYes = document.querySelector("#email-update-yes")
+    let emailNo = document.querySelector("#email-update-no")
+    let morningSession = document.querySelector("#checkbox-morning")
+    let afternoonSession = document.querySelector("#checkbox-afternoon")
+    let commentInput = document.querySelector('#special-requests') // optional
+    let submitButton = document.querySelector('#submit')
+
+    submitButton.addEventListener('click', function(){
+        let name = nameInput.value
+        let password = passwordInput.value
+        let email = emailInput.value
+        let tshirt = TshirtInput.value
+        let DOB = DOBInput.value
+        // Find which email update option was selected
+        let emailUpdates = "";
+        if (emailYes.checked) {
+        emailUpdates = "Yes";
+        } else if (emailNo.checked) {
+        emailUpdates = "No";
+        }
+
+        // Collect the selected sessions
+        let selectedSessions = [];
+        if (morningSession.checked) {
+        selectedSessions.push(morningSession.value);
+        }
+        if (afternoonSession.checked) {
+        selectedSessions.push(afternoonSession.value);
+        }
+        
+        let comment = commentInput.value
+
+        let errors=[]
+        
+        //Validate the form to make sure all the inputs, except the optional special request,
+        //  are filled in.  Make sure at least one checkbox is checked for morning or afternoon or
+        //  both sessions.  If the form is incomplete, display an error message to the user. 
+        // You can choose how to do this. 
+
+        if (name === ''){
+            errors.push('Please Enter Your Name')
+        }
+        if (password ===''){
+            errors.push('Please Enter Your Password')
+        }
+        if (email ===''){
+            errors.push('Please Enter Your Email')
+        }
+        if (tshirt ===''){
+            errors.push('Please Select a Tshirt Size')
+        }
+        if (DOB ===''){
+            errors.push('Please Enter Your Date of Birth')
+        }
+        if (!emailYes.checked && !emailNo.checked){
+            errors.push('Choose whether you want email updates')
+        }
+        if (!morningSession.checked && !afternoonSession.checked) {
+        errors.push("Choose at least one conference session.")
+        }
+        if (errors.length > 0) {
+        alert(errors.join("\n"))
+        return
+        }
+        //If the form is complete, then create a new object containing all the conference registration
+        //  information. The object will have a property for each element in the form
+        // Use console.log to log your object to the developer console. 
+        // You will not need to make any updates to your page. 
+
+        let registration = {
+            name: name,
+            password: password,
+            email: email,
+            tShirtSize: tshirt,
+            dateOfBirth: DOB,
+            receiveEmailUpdates: emailYes.checked,
+            sessionsAttended: [],
+            specialRequests: commentInput.value
+            }
+
+            if (morningSession.checked) {
+            registration.sessionsAttended.push(morningSession.value)
+            }
+
+            if (afternoonSession.checked) {
+            registration.sessionsAttended.push(afternoonSession.value)
+            }
+
+            console.log(registration)
+
+    })
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</script>
+</body>
+</html>

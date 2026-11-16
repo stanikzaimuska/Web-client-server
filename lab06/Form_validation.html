@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p>Please Enter your Name</p>
+    <input type="text" id="username">
+    <button id="save_user_name">Save</button>
+    <p id="Welcome_message"></p>
+
+    <script>
+        let saveButton = document.querySelector("#save_user_name")
+        let nameInput = document.querySelector("#username")
+        let welcomeMessage = document.querySelector("#Welcome_message")
+
+        saveButton.addEventListener('click', function(){
+            //whatever that is the typed in the input field, we will get it and display it in the welcome message
+            let name = nameInput.value
+
+            if(name.lenght <2 ){
+                welcomeMessage.innerHTML = "Please enter at least 2 letters"
+            }
+            else{
+                  // backticks are used to create a template literal, which allows us to embed expressions inside a string using ${}
+                welcomeMessage.innerHTML = `Welcome ${name}!`
+            }
+          
+
+        })
+    </script>
+</body>
+</html>

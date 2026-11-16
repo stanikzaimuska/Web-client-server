@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Club Membership</title>
+
+  <style>
+
+    input {
+      width: 100%;
+      padding: 5px;
+      margin: 5px 5px 5px 0px;
+      box-sizing: border-box;
+
+    }
+
+  </style>
+
+</head>
+<body>
+
+<h1>Student Club Roster</h1>
+
+<h2>Add Students</h2>
+
+<label for="student-name">Student Name</label><input id="student-name" name="student-name">
+<br>
+<label for="student-id">Student ID</label><input id="student-id" name="student-id">
+<br>
+<label for="student-gpa">Student GPA</label><input id="student-gpa" name="student-gpa" type="number">
+<br>
+<button id="add-student">Add Student</button>
+
+<h2>Student List</h2>
+
+<p>There are
+  <span id="student-count">
+          <!-- use JavaScript to count the number of students, and show here -->
+        </span>
+  student(s) in the club.</p>
+
+<ul id="student-list">
+  <!-- use JavaScript to create li elements  -->
+</ul>
+
+<script>
+    // Find the student input fields and the list/count elements on the page.
+const nameInput = document.querySelector("#student-name");
+const idInput = document.querySelector("#student-id");
+const gpaInput = document.querySelector("#student-gpa");
+const studentList = document.querySelector("#student-list");
+const studentCount = document.querySelector("#student-count");
+const addButton = document.querySelector("#add-student");
+
+// When the page loads, show that there are 0 students in the club.
+studentCount.textContent = "0";
+
+// Run this code whenever the Add Student button is clicked.
+addButton.addEventListener("click", function () {
+  // Get the values entered in the three input fields.
+  const name = nameInput.value.trim();
+  const id = idInput.value.trim();
+  const gpa = gpaInput.value;
+
+  // Show an error and stop if the student name was not entered.
+  if (name === "") {
+    alert("Please enter the student's name.");
+    return;
+  }
+
+  // Show an error and stop if the student ID was not entered.
+  if (id === "") {
+    alert("Please enter the student's ID.");
+    return;
+  }
+
+  // Show an error and stop if the GPA is missing or outside the 0–4 range.
+  if (gpa === "" || Number(gpa) < 0 || Number(gpa) > 4) {
+    alert("Please enter a GPA from 0 to 4.");
+    return;
+  }
+
+  // Create a new list item for this student.
+  const newStudent = document.createElement("li");
+
+  // Add the student's name, ID, and GPA using a template string.
+  newStudent.innerHTML = `${name}, id: ${id}, GPA ${gpa}`;
+
+  // Add the new list item to the student list.
+  studentList.appendChild(newStudent);
+
+  // Clear the input fields so they are ready for the next student.
+  nameInput.value = "";
+  idInput.value = "";
+  gpaInput.value = "";
+
+  // Update the displayed count to match the number of students in the list.
+  studentCount.textContent = studentList.children.length;
+});
+</script>
+</body>
+</html>

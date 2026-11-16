@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Capital Quiz</title>
+</head>
+<body>
+  <p>What is the capital of France?</p>
+
+  <button id="correct-answer">Paris</button>
+  <button class="wrong-answer">London</button>
+  <button class="wrong-answer">Berlin</button>
+
+  <p id="result"></p>
+
+<script>
+    // Get the correct answer button and result element
+  let correctAnswerButton = document.querySelector("#correct-answer");
+  console.log(correctAnswerButton);
+
+  let resultEl = document.querySelector("#result");
+
+  let Allbuttons = document.querySelectorAll("button");
+
+        function resetButtonColors() {
+          Allbuttons.forEach(function (button) {
+            button.style.backgroundColor = "white";
+          });
+        }
+      
+
+  correctAnswerButton.addEventListener("click", function () {
+    resetButtonColors();
+    resultEl.textContent = "Correct answer!";
+    correctAnswerButton.style.backgroundColor = "green";})
+
+    // Add event listeners to all wrong answer buttons
+
+    let wrongAnswerButtons = document.querySelectorAll(".wrong-answer");
+    
+    wrongAnswerButtons.forEach(function (wrongAnswerButton) {
+        wrongAnswerButton.addEventListener("click", function () {
+            resetButtonColors();
+            resultEl.textContent = "Wrong answer! Try Again!";
+
+        wrongAnswerButton.style.backgroundColor = "red";
+        })})
+</script>
+
+</body>
+</html>

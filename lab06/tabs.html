@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style_tab_css">
+</head>
+<body>
+    
+    <h1>Favorite Foods</h1>
+
+    <div id="tabs">
+        //data-content-id is the self created attribut. we can create our own HTML attribut as long as they start with data
+    <button data-content-id="Pizza" class="tab_button">Pizza</button>
+    <button data-content-id="Aash" class="tab_button">Aash  </button>
+    <button data-content-id="Qabeli" class="tab_button">Qabeli</button>
+    </div>
+
+    <div id="Pizza" class="tab_content">Pizza is delicious </div>
+    <div id="Aash" class="tab_content"> My mom cooks the best Aash</div>
+    <div id="Qabeli" class="tab_content"> Qabeli is the best Afghan Dish</div>
+
+    <script>
+
+        let Buttons = document.querySelectorAll('.tab_button')
+        let tabContent = document.querySelectorAll('.tab_content')
+
+        // hide all the tab contents
+        // each div element is the tab content
+        tabContent.forEach(function(divEl){
+
+            divEl.style.display= 'none' // doesnt show it 
+
+        })
+
+        // display only one tab content in the beggining 
+
+        tabContent[0].style.display = 'block'
+        buttons[0].classList.add('active')
+
+
+        // add event listenr to each tab button so when they are clicked the hidden content should show up 
+        Buttons.forEach(function(button){
+            button.addEventListener('click', function(){
+                tabContent.forEach( function(divEl){
+                    divEl.style.display= 'none'
+                })
+            })
+
+            // chnage color when clicked
+            buttons.forEach(function(button){
+                button.classList.remove('active')
+            })
+            this.classList.add('active')
+
+
+            // hide the rest and show the related content of the tab
+            let contentID = this.getAttribute('.data-content-id') // this is the element that egenerated the event 
+            let tabContent = document.querySelector('#' + contentID) //finds an HTML element whose ID matches the value stored in contentID, then saves that element in tabContent.
+            tabContent.style.display = 'block'
+        })
+
+
+    </script>
+
+
+
+
+</body>
+</html>

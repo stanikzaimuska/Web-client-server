@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+</head>
+<body>
+    
+    <h1 class="">Cat Breeds</h1>
+    <h2 id="width"></h2>
+    <img style="width: 30%;" src="img.png"> 
+    <h2 id="">A list of the most popular cat breeds in the world</h2>
+    <p>1. Persian Cat</p>
+    <p>2. Maine Coon</p>
+    <p>3. Siamese</p>
+
+   <div class="row">
+      
+      <div class="col-md-4">
+      <h2>Persian Cat</h2>
+      <p>lorem ipsum dolor sit amet <br>
+         lorem ipsum dolor sit amet</p>
+      </div>
+
+      <div class="col-md-4">
+      <h2>Maine Coon</h2>
+      <p>lorem ipsum dolor sit amet <br>
+         lorem ipsum dolor sit amet</p>
+      </div>
+
+      <div class="col-md-4">
+      <h2>Siamese</h2>
+      <p>lorem ipsum dolor sit amet <br>
+         lorem ipsum dolor sit amet</p>
+      </div>
+
+   </div>
+
+
+
+    <script> 
+      function displaywidth(){
+         let width = document.body.scrollWidth
+         let widthdisplayEl = document.queryselector('#width')
+         widthdisplayEl.innerHTML = 'window width = ${width} pixales'
+
+      }
+
+      displaywidth
+
+      window.addEventListener('resize', displaywidth)
+    </script>
+
+
+
+
+
+
+
+
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p id="mouse-position">Move your mouse here!</p>
+
+
+    <script>
+
+        let mouseCount= 0
+        // Get the paragraph element
+        let message = document.querySelector("#mouse-position")
+        message.addEventListener('mouseover',function(){
+            // Increment the mouse count and update the message
+            mouseCount++
+            if(mouseCount==1){
+                message.innerHTML="Mouse has been over the paragraph " + mouseCount + " time!"
+            }
+            else
+            message.innerHTML="Mouse has been over the paragraph " + mouseCount + " times!"
+        })
+
+        // Add a mouseout event listener to the paragraph
+        message.addEventListener('mouseout',function(){
+            message.innerHTML="Mouse is out of the paragraph!"
+        })
+    </script>
+</body>
+</html>
