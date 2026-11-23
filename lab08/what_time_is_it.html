@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>What time is it?</h1>
+    <p id="time"></p>
+
+
+    <script>
+        let time = document.querySelector('#time')
+
+        // inner interval is just like setTimeout function but 
+        // setTimeout() runs a function once after a delay. 
+        // setInterval() runs a function repeatedly at a set time interval.
+        setInterval(function(){
+            let date = Date() // Date() is a JS build in function 
+            time.innerHTML= date 
+        }, 1000)
+
+
+        // arrrow function practice 
+
+        setInterval(() => { // if you dont have a parameter you can add empty ()
+            let date = Date() 
+            time.innerHTML= date 
+        }, 1000)
+    
+
+    </script>
+</body>
+</html>

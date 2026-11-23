@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Astronmey Picture of the day </title>
+    <link rel="stylesheet" href="apod_styles.css">
+    <!-- async means to run the script as soon as the head element is read -->
+    <!--  defer means to wait until the page is loaded -->
+    <script async defer src="apod_fetch.js"></script>
+</head>
+<body>
+    <h1 id="apod_title"></h1>
+    <p id="apod_explanation"></p>
+    <img id="apod_image">
+    <!-- An <iframe> puts another webpage or document inside the current webpage, 
+        like a window within a window. -->
+    <iframe id="apod_video"></iframe>
+
+
+
+</body>
+</html>
